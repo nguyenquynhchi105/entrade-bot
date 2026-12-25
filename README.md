@@ -1,0 +1,17 @@
+# Entrade-TradingView-Bot
+
+Bot nhận cảnh báo (webhook) từ **TradingView** và đặt lệnh **phái sinh trên Entrade**, chạy miễn phí trên Cloudflare Worker. Không cần máy bật 24/7, không cần AmiBroker, không cần tài khoản DNSE, không cần OTP. Có **trang quản trị trên web** để nhập tài khoản, thử lệnh và copy cấu hình TradingView.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ChungkhoanPhaisinh/Entrade-TradingView-Bot)
+
+- **Cài đặt và cách dùng (không cần gõ lệnh):** [HUONG_DAN.md](HUONG_DAN.md)
+- Kiểm tra mã nguồn: `npm test` (Node.js, không cần cài thư viện)
+- Cấu trúc: `src/params.js` (kiểm tra tham số), `src/security.js` (khóa, chống trùng), `src/entrade.js` (gọi Entrade), `src/trade.js` (đặt lệnh/đóng vị thế), `src/admin.js` + `src/admin_page.js` (trang quản trị), `src/settings.js` + `src/crypto.js` (cài đặt, mã hóa), `src/index.js` (Worker)
+- Mật khẩu Entrade được mã hóa AES-256 trong kho riêng của bạn và không bao giờ hiển thị lại. Không có bí mật nào nằm trong repo.
+
+## Giấy phép và ghi nhận
+Mã nguồn dùng tự do theo giấy phép MIT ([LICENSE](LICENSE)): dùng, sửa, chia sẻ, kể cả thương mại.
+
+Nếu bot hữu ích với bạn, hãy tặng repo một ⭐ hoặc liên hệ [phaisinh.online](https://phaisinh.online) để được ghi nhận. Đây là lời mong, không phải điều kiện bắt buộc.
+
+**Cảnh báo:** đây là phần mềm đặt lệnh bằng tiền thật, cung cấp "nguyên trạng", không bảo đảm. Hãy thử kỹ ở chế độ demo trước và tự chịu trách nhiệm với lệnh của mình. Không phải khuyến nghị đầu tư.
